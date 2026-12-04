@@ -1,51 +1,201 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#10182d">
-    <meta name="description" content="一许轻唱的一隅，提供个人工具、资源下载和机场推荐。">
-    <title>一许轻唱的一隅</title>
-    <link rel="icon" href="./img/title.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./css/style.css">
-    <link rel="stylesheet" href="./css/navigation.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="description" content="一许轻唱的一隅，收集自己做的工具、常用资源与值得一看的站点。">
+<title>一许轻唱的一隅</title>
+<link rel="icon" href="./img/title.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/app.css">
 </head>
 <body>
-    <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
-    <header class="site-header">
-        <a class="site-brand" href="#top"><img src="./img/title.png" alt=""><span>一许轻唱的<strong>一隅</strong></span></a>
-        <nav class="main-nav" aria-label="主要导航"><a href="#tools">个人工具</a><a href="#downloads">资源下载</a><a href="#sites">机场推荐</a></nav>
-        <div class="header-search"><span class="search-icon" aria-hidden="true"></span><input id="site-search" type="search" placeholder="搜索资源"><button id="clear-search" type="button" hidden aria-label="清空搜索">×</button></div>
-        <div class="header-links"><a class="bili-link" href="https://space.bilibili.com/230141337" target="_blank" rel="noopener noreferrer"><img src="./img/bilibili-avatar.jpg" alt="Bilibili 头像"><span>Bilibili</span></a><a class="login-link" href="./pages/staticlogin.html">登录</a></div>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="masthead" id="masthead">
+  <a class="brand" href="#top">
+    <img src="./img/title.png" alt="" width="34" height="34">
+    <span>一许轻唱的<b>一隅</b></span>
+  </a>
+
+  <nav class="nav" aria-label="主要导航">
+    <a href="#tools"><i>01</i>个人工具</a>
+    <a href="#downloads"><i>02</i>资源下载</a>
+    <a href="#sites"><i>03</i>机场推荐</a>
+    <a href="./work/"><i>04</i>工作台</a>
+  </nav>
+
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2"/><path d="M11 11l4 4"/></svg>
+    <input id="site-search" type="search" placeholder="搜索工具、资源、站点" aria-label="搜索站内内容" autocomplete="off">
+    <button id="clear-search" type="button" hidden aria-label="清空搜索">×</button>
+    <kbd aria-hidden="true">/</kbd>
+  </div>
+
+  <div class="masthead-links">
+    <a class="bili" href="https://space.bilibili.com/230141337" target="_blank" rel="noopener noreferrer">
+      <img src="./img/bilibili-avatar.jpg" alt="" width="24" height="24">
+      <span>Bilibili</span>
+    </a>
+    <a class="ghost" href="./pages/staticlogin.html">登录</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="live"></span>个人网站 · 持续整理中</p>
+      <h1 class="display">
+        <span class="line"><span>一许轻唱的</span></span>
+        <span class="line"><span>一隅<em>。</em></span></span>
+      </h1>
+      <p class="lead">收集常用资源、值得一看的站点，还有我自己做的小工具。全部内容都在这一页，<span class="hint-key">按 <kbd>/</kbd> 可以直接搜索</span><span class="hint-touch">用上方搜索框可以直接查找</span>。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#tools">浏览个人工具 <span aria-hidden="true">↓</span></a>
+        <a class="btn-text" href="#downloads">资源下载</a>
+      </div>
+    </div>
+
+    <aside class="toc" aria-label="页面目录">
+      <p class="toc-title">目录</p>
+      <ol>
+        <li><a href="#tools"><i>01</i><span>个人工具</span><b>4</b></a></li>
+        <li><a href="#downloads"><i>02</i><span>资源下载</span><b>7</b></a></li>
+        <li><a href="#sites"><i>03</i><span>机场推荐</span><b>2</b></a></li>
+        <li><a href="./work/"><i>04</i><span>工作台</span><b>6</b></a></li>
+      </ol>
+      <p class="toc-note">共 19 项内容</p>
+    </aside>
+  </section>
+
+  <section class="section" id="tools" data-section>
+    <header class="section-head">
+      <p class="section-no">01</p>
+      <div class="section-title">
+        <h2>个人工具</h2>
+        <p>我自己做的小工具。在线工具打开即用，Windows 工具提供文件或网盘入口。</p>
+      </div>
+      <p class="section-count"><b>4</b> 项</p>
     </header>
-    <main id="top">
-        <section class="hero-panel">
-            <div class="hero-copy"><p class="eyebrow">个人网站</p><h1>一许轻唱的<br><em>一隅。</em></h1><p>收集常用资源、值得一看的站点，还有我自己做的小工具。需要什么，直接从上方搜索或从下面分类进入。</p><div class="hero-jumps"><a href="#tools">个人工具 <span>↓</span></a><a href="#downloads">资源下载 <span>↓</span></a></div></div>
-            <div class="hero-side"><div class="hero-grid" aria-hidden="true"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="hero-dot dot-one" aria-hidden="true"></span><span class="hero-dot dot-two" aria-hidden="true"></span><span class="hero-dot dot-three" aria-hidden="true"></span><div class="hero-quote">不必每次<br>都重新寻找。</div><div class="hero-label">个人导航页<br>持续整理中</div><div class="hero-star">✦</div></div>
-        </section>
 
-        <section id="tools" class="content-section tools-section" data-section>
-            <div class="section-intro"><p class="section-number">01</p><div><p class="section-kicker">个人开发小工具</p><h2>我自己做的<br><em>小玩意。</em></h2></div><p class="section-description">在线工具可以直接打开，Windows 工具则提供文件下载或网盘入口。</p></div>
-            <div class="tool-cards"><a class="tool-card tool-card-featured" data-search-item data-search-text="蔚蓝档案 排轴器 在线 使用 时间轴 BA" href="./pages/排轴器.html"><div class="tool-badge">在线使用</div><div><h3>蔚蓝档案排轴器</h3><p>在浏览器中编排技能时间轴，打开即可使用。</p></div><span>现在打开 ↗</span></a><a class="tool-card tool-card-macro" data-search-item data-search-text="Mumu MuMu 模拟器 点位 宏点位 插入 自定义 快捷 添加 Windows EXE 下载" href="./apps/宏点位插入工具.exe" download><div class="tool-badge">Windows · EXE</div><div><h3>Mumu 宏点位插入工具</h3><p>快捷添加宏点位，支持按需自定义点位内容。</p></div><span>下载文件 ↓</span></a><a class="tool-card" data-search-item data-search-text="BA 国际服 键位 宏工具 Blue Archive BA Macro Tool Windows 下载" href="./apps/BA_Macro_Tool.exe" download><div class="tool-badge">Windows · EXE</div><div><h3>BA 国际服键位宏工具</h3><p>下载后直接运行，用于 Blue Archive 国际服。</p></div><span>下载文件 ↓</span></a><a class="tool-card tool-card-apr" data-search-item data-search-text="BlueArchive APR AutoPauseRemover BA APR 夸克 网盘 总力战 视频 暂停 弹窗" href="https://pan.quark.cn/s/8179add2befd" target="_blank" rel="noopener noreferrer"><div class="tool-badge">Windows · 夸克网盘</div><div><h3>BlueArchive_APR</h3><p>移除总力战视频暂停弹窗，变为流畅视频。</p></div><span>打开网盘 ↗</span></a></div>
-        </section>
+    <div class="tool-grid">
+      <a class="tool tool-primary" data-search-item data-search-text="蔚蓝档案 排轴器 在线 使用 时间轴 BA blue archive" href="./pages/排轴器.html">
+        <p class="tool-tag"><span class="dot"></span>在线使用</p>
+        <h3>蔚蓝档案排轴器</h3>
+        <p class="tool-desc">在浏览器中编排技能时间轴，打开即可使用。</p>
+        <span class="tool-cta">现在打开 <i aria-hidden="true">↗</i></span>
+      </a>
 
-        <section id="downloads" class="content-section downloads-section" data-section>
-            <div class="section-intro"><p class="section-number">02</p><div><p class="section-kicker">资源下载</p><h2>需要的<br><em>直接下载。</em></h2></div></div>
-            <div class="resource-groups">
-                <div class="resource-group" data-search-item data-search-text="Clash Verge Rev FlClash Windows Android 网络 工具 下载 EXE APK"><div class="group-heading"><span class="group-icon">◒</span><div><h3>网络工具</h3><p>Windows 与 Android</p></div></div><div class="resource-list"><a href="https://itlanyan.com/download.php?filename=/v2/windows/Clash-Verge-Rev-v2.5.1.exe" target="_blank" rel="noopener noreferrer"><div><strong>Clash Verge Rev</strong><small>Windows · 直链下载</small></div><span>下载 ↗</span></a><a href="https://itlanyan.com/download.php?filename=/v2/android/FlClash-0.8.92.apk" target="_blank" rel="noopener noreferrer"><div><strong>FlClash</strong><small>Android · 直链下载</small></div><span>下载 ↗</span></a></div></div>
-                <div class="resource-group resource-common" data-search-item data-search-text="常用工具 哔咔 Picacomic Telegram Bandicam ContextMenuManager Google 框架 安装器 Android Windows APK 下载"><div class="group-heading"><span class="group-icon">◆</span><div><h3>常用工具</h3><p>常用软件下载</p></div></div><div class="resource-list"><a href="https://www.picacomic.com/apps/picacomic-v2.2.1.3.3.4.apk" target="_blank" rel="noopener noreferrer"><div><strong>哔咔漫画</strong><small>Android · 官方 APK</small></div><span>下载 ↗</span></a><a href="./apps/Telegram.apk" download><div><strong>Telegram</strong><small>Android · APK</small></div><span>下载 ↓</span></a><a href="./apps/Bandicam.rar" download><div><strong>Bandicam</strong><small>Windows · 录屏软件</small></div><span>下载 ↓</span></a><a href="./apps/ContextMenuManager.NET.4.0.exe" download><div><strong>ContextMenuManager</strong><small>Windows · 右键菜单管理</small></div><span>下载 ↓</span></a><a href="./apps/谷歌框架安装器.apk" download><div><strong>Google 框架安装器</strong><small>Android · APK</small></div><span>下载 ↓</span></a></div></div>
-            </div>
-        </section>
+      <a class="tool" data-search-item data-search-text="Mumu MuMu 模拟器 点位 宏点位 插入 自定义 快捷 添加 Windows EXE 下载" href="./apps/宏点位插入工具.exe" download>
+        <p class="tool-tag">Windows · EXE</p>
+        <h3>Mumu 宏点位插入工具</h3>
+        <p class="tool-desc">快捷添加宏点位，支持按需自定义点位内容。</p>
+        <span class="tool-cta">下载文件 <i aria-hidden="true">↓</i></span>
+      </a>
 
-        <section id="sites" class="airports-section" data-section>
-            <div class="airport-heading"><p>03 / 机场推荐</p><h2>机场推荐</h2><span>按需选择，打开外部网页查看。</span></div>
-            <div class="airport-links"><a data-search-item data-search-text="Honven 机场 推荐 网站 网络 服务" href="https://honven.netlify.app/" target="_blank" rel="noopener noreferrer"><span>01</span><div><strong>Honven</strong><small>机场推荐网页</small></div><b>↗</b></a><a data-search-item data-search-text="Taffy Cloud 塔菲 按量计费 机场 推荐 服务" href="https://hasucn.me/i/PgA9KJ4b" target="_blank" rel="noopener noreferrer"><span>02</span><div><strong>Taffy Cloud</strong><small>按量计费机场推荐</small></div><b>↗</b></a></div>
-        </section>
-    </main>
-    <footer class="site-footer"><a class="site-brand" href="#top"><img src="./img/title.png" alt=""><span>一许轻唱的<strong>一隅</strong></span></a><p>只闻花香不谈悲喜</p><button class="copy-qq footer-qq" type="button" data-qq="1016802678">联系作者 QQ：1016802678 <span>⧉</span></button></footer>
-    <script src="./js/site.js"></script>
+      <a class="tool" data-search-item data-search-text="BA 国际服 键位 宏工具 Blue Archive BA Macro Tool Windows 下载" href="./apps/BA_Macro_Tool.exe" download>
+        <p class="tool-tag">Windows · EXE</p>
+        <h3>BA 国际服键位宏工具</h3>
+        <p class="tool-desc">下载后直接运行，用于 Blue Archive 国际服。</p>
+        <span class="tool-cta">下载文件 <i aria-hidden="true">↓</i></span>
+      </a>
+
+      <a class="tool" data-search-item data-search-text="BlueArchive APR AutoPauseRemover BA APR 夸克 网盘 总力战 视频 暂停 弹窗" href="https://pan.quark.cn/s/8179add2befd" target="_blank" rel="noopener noreferrer">
+        <p class="tool-tag">Windows · 夸克网盘</p>
+        <h3>BlueArchive_APR</h3>
+        <p class="tool-desc">移除总力战视频暂停弹窗，变为流畅视频。</p>
+        <span class="tool-cta">打开网盘 <i aria-hidden="true">↗</i></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="downloads" data-section>
+    <header class="section-head">
+      <p class="section-no">02</p>
+      <div class="section-title">
+        <h2>资源下载</h2>
+        <p>常用软件与网络工具，按平台分组。直链直接下载。</p>
+      </div>
+      <p class="section-count"><b>7</b> 项</p>
+    </header>
+
+    <div class="dl-groups">
+      <div class="dl-group" data-search-item data-search-text="Clash Verge Rev FlClash Windows Android 网络 工具 下载 EXE APK 代理">
+        <h3 class="dl-group-title">网络工具<span>Windows / Android</span></h3>
+        <ul class="dl-list">
+          <li><a href="https://itlanyan.com/download.php?filename=/v2/windows/Clash-Verge-Rev-v2.5.1.exe" target="_blank" rel="noopener noreferrer">
+            <strong>Clash Verge Rev</strong><small>Windows · 直链下载</small><i aria-hidden="true">↗</i>
+          </a></li>
+          <li><a href="https://itlanyan.com/download.php?filename=/v2/android/FlClash-0.8.92.apk" target="_blank" rel="noopener noreferrer">
+            <strong>FlClash</strong><small>Android · 直链下载</small><i aria-hidden="true">↗</i>
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="dl-group" data-search-item data-search-text="常用工具 哔咔 Picacomic Telegram Bandicam ContextMenuManager Google 框架 安装器 Android Windows APK 下载 录屏 右键菜单">
+        <h3 class="dl-group-title">常用工具<span>常用软件下载</span></h3>
+        <ul class="dl-list">
+          <li><a href="https://www.picacomic.com/apps/picacomic-v2.2.1.3.3.4.apk" target="_blank" rel="noopener noreferrer">
+            <strong>哔咔漫画</strong><small>Android · 官方 APK</small><i aria-hidden="true">↗</i>
+          </a></li>
+          <li><a href="./apps/Telegram.apk" download>
+            <strong>Telegram</strong><small>Android · APK</small><i aria-hidden="true">↓</i>
+          </a></li>
+          <li><a href="./apps/Bandicam.rar" download>
+            <strong>Bandicam</strong><small>Windows · 录屏软件</small><i aria-hidden="true">↓</i>
+          </a></li>
+          <li><a href="./apps/ContextMenuManager.NET.4.0.exe" download>
+            <strong>ContextMenuManager</strong><small>Windows · 右键菜单管理</small><i aria-hidden="true">↓</i>
+          </a></li>
+          <li><a href="./apps/谷歌框架安装器.apk" download>
+            <strong>Google 框架安装器</strong><small>Android · APK</small><i aria-hidden="true">↓</i>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="sites" data-section>
+    <header class="section-head">
+      <p class="section-no">03</p>
+      <div class="section-title">
+        <h2>机场推荐</h2>
+        <p>自用整理，按需选择。均为外部网页。</p>
+      </div>
+      <p class="section-count"><b>2</b> 项</p>
+    </header>
+
+    <ul class="site-list">
+      <li><a data-search-item data-search-text="Honven 机场 推荐 网站 网络 服务" href="https://honven.netlify.app/" target="_blank" rel="noopener noreferrer">
+        <i>01</i><strong>Honven</strong><small>机场推荐网页</small><b aria-hidden="true">↗</b>
+      </a></li>
+      <li><a data-search-item data-search-text="Taffy Cloud 塔菲 按量计费 机场 推荐 服务" href="https://hasucn.me/i/PgA9KJ4b" target="_blank" rel="noopener noreferrer">
+        <i>02</i><strong>Taffy Cloud</strong><small>按量计费机场推荐</small><b aria-hidden="true">↗</b>
+      </a></li>
+    </ul>
+  </section>
+
+  <p class="empty" id="empty-state" hidden>没有匹配的内容，试试换个关键词。</p>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="./img/title.png" alt="" width="28" height="28">
+    <span>一许轻唱的<b>一隅</b></span>
+  </div>
+  <p class="footer-motto">只闻花香不谈悲喜</p>
+  <button class="copy-qq" type="button" data-qq="1016802678">
+    <span class="qq-label">联系作者 QQ：1016802678</span>
+    <span class="qq-done" aria-hidden="true">已复制</span>
+    <i aria-hidden="true">⧉</i>
+  </button>
+</footer>
+
+<script src="./js/site.js"></script>
 </body>
 </html>
