@@ -23,3 +23,8 @@
 !/pages/faw/
 /pages/faw/*
 !/pages/faw/烟花.html
+!/fonts/
+!/js/defense.js
+!/js/arcade.js
+!/js/games.js
+!/css/arcade.css

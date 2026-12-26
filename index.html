@@ -1,192 +1,242 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta name="referrer" content="no-referrer">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f1ea">
-<meta name="description" content="一许轻唱的个人工具站。在线编排蔚蓝档案技能时间轴，下载 BA_APR 录屏剪辑工具和模拟器辅助工具。">
-<title>一许轻唱的一隅</title>
-<link rel="icon" href="./img/title.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/app.css">
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9ff">
+  <meta name="description" content="一许轻唱的个人网站。在线使用蔚蓝档案排轴器，下载 BA_APR 录屏剪辑工具和模拟器辅助工具，查找常用资源。">
+  <title>一许轻唱的一隅</title>
+  <link rel="icon" href="./img/title.png" type="image/png">
+  <script>try { if (localStorage.getItem('nine.theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/arcade.css">
+  <script src="./js/site.js" defer></script>
+  <script src="./js/games.js" defer></script>
+  <script src="./js/defense.js" defer></script>
+  <script src="./js/arcade.js" defer></script>
 </head>
-<body>
-
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.2"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 13.4A9 9 0 0 1 10.6 3.2 9 9 0 1 0 20.8 13.4Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.11.78-.25.78-.55v-2.15c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.11-.74.41-1.25.74-1.54-2.55-.29-5.23-1.27-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.16c0 .3.21.67.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8.3 4.5h7.4c3.3 0 4.9 1.8 5.7 5.3l1.3 6c.8 4.1-2.9 5.8-5.4 3.3l-2.4-2.5H9.1l-2.4 2.5c-2.5 2.5-6.2.8-5.4-3.3l1.3-6C3.4 6.3 5 4.5 8.3 4.5Z"/><path stroke="white" d="M5.6 10.6h4.5M7.85 8.35v4.5m7.05-1.2.1-.1m2.5-2.2.1-.1"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="13" rx="2.4"/><path d="M8 7V5a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 1 16 5v2M3 12h18m-13-1v2m8-2v2"/></symbol>
+  <symbol id="i-bili" viewBox="0 0 24 24"><path d="m7 2 3 4m7-4-3 4"/><rect x="2" y="6" width="20" height="15" rx="4"/><path d="M8 12v3m8-3v3" stroke-width="2.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 6-5 9-8 11-3-2-8-5-8-11V5zM12 7v9m-4-6h8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6.8 5.5c0-1.6 1.5-2.5 2.9-1.7l10 6.5a2 2 0 0 1 0 3.4l-10 6.5c-1.4.8-2.9-.1-2.9-1.7Z"/></symbol>
+  <symbol id="i-jump" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v3.2A2.8 2.8 0 0 0 5.8 21h12.4a2.8 2.8 0 0 0 2.8-2.8V15"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-time" viewBox="0 0 24 24"><path d="M3 4v16h18M7 7h6m-3 5h10m-5 5h3" stroke-width="2.5"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m5 4 16 7-7 2-3 7Z"/><path d="m14 13 6 7"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><rect x="1.7" y="5" width="20.6" height="14" rx="2.5"/><path d="M6 9h.1m3.8 0h.1m3.8 0h.1m3.8 0h.1M6 12h.1m3.8 0h.1m3.8 0h.1m3.8 0h.1M8 15.5h8"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 3v18M17 3v18M3 8h4m10 0h4M3 16h4m10 0h4M7 12h10"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0ZM7 6H3v1a5 5 0 0 0 5 5m9-6h4v1a5 5 0 0 1-5 5m-4 3v5m-4 1h8"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 .6 6"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Zm13-1q4 4 0 8m3-11q6.5 7 0 14"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Zm13 1 5 5m0-5-5 5"/></symbol>
+</svg>
 <a class="skip-link" href="#main">跳到主要内容</a>
-
-<header class="masthead" id="masthead">
-  <a class="brand" href="#top">
-    <img src="./img/title.png" alt="" width="34" height="34">
-    <span>一许轻唱的<b>一隅</b></span>
-  </a>
-
-  <nav class="nav" aria-label="主要导航">
-    <a href="#tools"><i>01</i>个人工具</a>
-    <a href="#downloads"><i>02</i>资源下载</a>
-    <a href="#sites"><i>03</i>机场推荐</a>
-  </nav>
-
-  <div class="search" role="search">
-    <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2"/><path d="M11 11l4 4"/></svg>
-    <input id="site-search" type="search" placeholder="搜索工具、资源、站点" aria-label="搜索站内内容" autocomplete="off">
-    <button id="clear-search" type="button" hidden aria-label="清空搜索">×</button>
-    <kbd aria-hidden="true">/</kbd>
-  </div>
-
-  <div class="masthead-links">
-    <a class="ghost" href="https://github.com/nine0426" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<header class="masthead">
+  <div class="wrap topbar">
+    <a class="brand" href="#top"><img src="./img/title.png" alt="" width="42" height="42">一许轻唱</a>
+    <nav class="nav" id="nav" aria-label="主要导航">
+      <a href="#top" aria-current="location">首页</a>
+      <a href="#tools">个人工具</a>
+      <a href="#downloads">资源下载</a>
+      <a href="#sites">机场推荐</a>
+    </nav>
+    <div class="controls">
+      <div class="search" role="search">
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-search"/></svg>
+        <input id="site-search" type="search" placeholder="搜索站内内容" aria-label="搜索站内内容" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" hidden id="clear-search" aria-label="清空搜索"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+      </div>
+      <button class="icon-button mobile-search" type="button" aria-label="搜索站内内容"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-search"/></svg></button>
+      <button class="icon-button" type="button" id="theme" aria-label="切换深色模式"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-moon"/></svg></button>
+      <button class="icon-button menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+    </div>
   </div>
 </header>
-
 <main id="main">
-
-  <section class="hero" id="top">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="live"></span>个人网站 · 持续整理中</p>
-      <h1 class="display">
-        <span class="line"><span>一许轻唱的</span></span>
-        <span class="line"><span>一隅<em>。</em></span></span>
-      </h1>
-      <p class="lead">这里放着我为《蔚蓝档案》做的排轴器和录屏剪辑工具，也整理了一些常用软件。<span class="hint-key">按 <kbd>/</kbd> 搜索本站</span><span class="hint-touch">用上方的搜索框查找工具</span>。</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="#tools">浏览个人工具 <span aria-hidden="true">↓</span></a>
-        <a class="btn-text" href="#downloads">资源下载</a>
+  <section class="hero" aria-label="个人主页">
+    <div class="wrap profile">
+      <div>
+        <h1>一许轻唱的<em>一隅</em></h1>
+        <p>这里收录了我为《蔚蓝档案》做的小工具，还有平时常用的软件和站点。</p>
       </div>
-    </div>
-
-    <aside class="toc" aria-label="页面目录">
-      <p class="toc-title">目录</p>
-      <ol>
-        <li><a href="#tools"><i>01</i><span>个人工具</span><b>4</b></a></li>
-        <li><a href="#downloads"><i>02</i><span>资源下载</span><b>7</b></a></li>
-        <li><a href="#sites"><i>03</i><span>机场推荐</span><b>2</b></a></li>
-      </ol>
-      <p class="toc-note">共 13 项内容</p>
-    </aside>
-  </section>
-
-  <section class="section" id="tools" data-section>
-    <header class="section-head">
-      <p class="section-no">01</p>
-      <div class="section-title">
-        <h2>个人工具</h2>
-        <p>排轴器可在线使用，Windows 工具可在 GitHub 下载。</p>
-      </div>
-      <p class="section-count"><b>4</b> 项</p>
-    </header>
-
-    <div class="tool-grid">
-      <a class="tool tool-primary" data-search-item data-search-text="蔚蓝档案 排轴器 在线 使用 时间轴 BA blue archive" href="./pages/排轴器.html">
-        <p class="tool-tag"><span class="dot"></span>在线使用</p>
-        <h3>蔚蓝档案排轴器</h3>
-        <p class="tool-desc">在浏览器中编排技能时间轴，打开即可使用。</p>
-        <span class="tool-cta">现在打开 <i aria-hidden="true">↗</i></span>
-      </a>
-
-      <a class="tool" data-search-item data-search-text="Mumu MuMu 模拟器 点位 宏点位 插入 自定义 快捷 添加 Windows EXE 下载" href="https://github.com/nine0426/mumu_keymapInsert/releases/latest" target="_blank" rel="noopener noreferrer">
-        <p class="tool-tag">Windows · GitHub</p>
-        <h3>Mumu 宏点位插入工具</h3>
-        <p class="tool-desc">快捷添加宏点位，支持按需自定义点位内容。</p>
-        <span class="tool-cta">查看版本 <i aria-hidden="true">↗</i></span>
-      </a>
-
-      <a class="tool" data-search-item data-search-text="BA 国际服 键位 宏工具 Blue Archive BA Macro Tool Windows 下载" href="https://github.com/nine0426/bamc/releases/latest" target="_blank" rel="noopener noreferrer">
-        <p class="tool-tag">Windows · GitHub</p>
-        <h3>BA 国际服键位宏工具</h3>
-        <p class="tool-desc">下载后直接运行，用于 Blue Archive 国际服。</p>
-        <span class="tool-cta">查看版本 <i aria-hidden="true">↗</i></span>
-      </a>
-
-      <a class="tool" data-search-item data-search-text="BlueArchive APR AutoPauseRemover BA APR 剪辑 爬塔 大决战 总力战 视频 暂停 弹窗" href="https://github.com/nine0426/BA_APR/releases/latest" target="_blank" rel="noopener noreferrer">
-        <p class="tool-tag">Windows · GitHub</p>
-        <h3>BA_APR · 录屏去暂停</h3>
-        <p class="tool-desc">自动识别战斗暂停，逐帧微调切点，预览后导出 MP4。</p>
-        <span class="tool-cta">查看版本 <i aria-hidden="true">↗</i></span>
-      </a>
-    </div>
-  </section>
-
-  <section class="section" id="downloads" data-section>
-    <header class="section-head">
-      <p class="section-no">02</p>
-      <div class="section-title">
-        <h2>资源下载</h2>
-        <p>按平台选择下载入口，建议优先使用软件官网提供的版本。</p>
-      </div>
-      <p class="section-count"><b>7</b> 项</p>
-    </header>
-
-    <div class="dl-groups">
-      <div class="dl-group" data-search-item data-search-text="Clash Verge Rev FlClash Windows Android 网络 工具 下载 EXE APK 代理">
-        <h3 class="dl-group-title">网络工具<span>Windows / Android</span></h3>
-        <ul class="dl-list">
-          <li><a href="https://itlanyan.com/download.php?filename=/v2/windows/Clash-Verge-Rev-v2.5.1.exe" target="_blank" rel="noopener noreferrer">
-            <strong>Clash Verge Rev</strong><small>Windows · 直链下载</small><i aria-hidden="true">↗</i>
-          </a></li>
-          <li><a href="https://itlanyan.com/download.php?filename=/v2/android/FlClash-0.8.92.apk" target="_blank" rel="noopener noreferrer">
-            <strong>FlClash</strong><small>Android · 直链下载</small><i aria-hidden="true">↗</i>
-          </a></li>
-        </ul>
-      </div>
-
-      <div class="dl-group" data-search-item data-search-text="常用工具 哔咔 Picacomic Telegram Bandicam ContextMenuManager Google 框架 安装器 Android Windows APK 下载 录屏 右键菜单">
-        <h3 class="dl-group-title">常用工具<span>常用软件下载</span></h3>
-        <ul class="dl-list">
-          <li><a href="https://www.picacomic.com/apps/picacomic-v2.2.1.3.3.4.apk" target="_blank" rel="noopener noreferrer">
-            <strong>哔咔漫画</strong><small>Android · 官方 APK</small><i aria-hidden="true">↗</i>
-          </a></li>
-          <li><a href="https://telegram.org/android" target="_blank" rel="noopener noreferrer">
-            <strong>Telegram</strong><small>Android · 官网</small><i aria-hidden="true">↗</i>
-          </a></li>
-          <li><a href="https://www.bandicam.com/" target="_blank" rel="noopener noreferrer">
-            <strong>Bandicam</strong><small>Windows · 录屏软件官网</small><i aria-hidden="true">↗</i>
-          </a></li>
-          <li><a href="./apps/ContextMenuManager.NET.4.0.exe" download>
-            <strong>ContextMenuManager</strong><small>Windows · 右键菜单管理</small><i aria-hidden="true">↓</i>
-          </a></li>
-          <li><a href="./apps/谷歌框架安装器.apk" download>
-            <strong>Google 框架安装器</strong><small>Android · APK</small><i aria-hidden="true">↓</i>
-          </a></li>
-        </ul>
+      <div class="social">
+        <a class="bili" href="https://space.bilibili.com/230141337" target="_blank" rel="noopener noreferrer" aria-label="我的 B 站主页"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-bili"/></svg>哔哩哔哩<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg></a>
+        <a href="https://github.com/nine0426" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-github"/></svg>GitHub<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg></a>
       </div>
     </div>
   </section>
-
-  <section class="section section-dark" id="sites" data-section>
-    <header class="section-head">
-      <p class="section-no">03</p>
-      <div class="section-title">
-        <h2>机场推荐</h2>
-        <p>以下链接前往外部网站。</p>
+  <div class="wrap content">
+    <p id="search-status" role="status" hidden></p>
+    <section class="section" id="tools" data-section>
+      <div class="section-head"><h2><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-box"/></svg>个人工具<span class="slashes" aria-hidden="true"></span></h2></div>
+      <div class="tool-grid">
+        <a class="tool tool-primary" data-search-item data-search-text="蔚蓝档案 排轴器 在线 使用 时间轴 BA blue archive" href="./pages/排轴器.html">
+          <span class="tool-symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-time"/></svg></span>
+          <h3>蔚蓝档案排轴器</h3>
+          <p>在浏览器中编排技能时间轴，打开即可使用。</p>
+          <span class="tool-link">在线使用 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg></span>
+        </a>
+        <a class="tool" data-search-item data-search-text="Mumu MuMu 模拟器 点位 宏点位 插入 自定义 快捷 添加 Windows EXE 下载" href="https://github.com/nine0426/mumu_keymapInsert/releases/latest" target="_blank" rel="noopener noreferrer">
+          <span class="tool-symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-cursor"/></svg></span>
+          <h3>MuMu 宏点位插入工具</h3>
+          <p>快捷添加宏点位，支持按需自定义点位内容。</p>
+          <span class="tool-link">GitHub 下载 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg></span>
+        </a>
+        <a class="tool" data-search-item data-search-text="BA 国际服 键位 宏工具 Blue Archive BA Macro Tool Windows 下载" href="https://github.com/nine0426/bamc/releases/latest" target="_blank" rel="noopener noreferrer">
+          <span class="tool-symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-keys"/></svg></span>
+          <h3>BA 国际服键位宏工具</h3>
+          <p>下载后直接运行，用于 Blue Archive 国际服。</p>
+          <span class="tool-link">GitHub 下载 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg></span>
+        </a>
+        <a class="tool" data-search-item data-search-text="BlueArchive APR AutoPauseRemover BA APR 剪辑 爬塔 大决战 总力战 视频 暂停 弹窗" href="https://github.com/nine0426/BA_APR/releases/latest" target="_blank" rel="noopener noreferrer">
+          <span class="tool-symbol"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-film"/></svg></span>
+          <h3>BA_APR · 录屏去暂停</h3>
+          <p>自动识别战斗暂停，逐帧微调切点，预览后导出 MP4。</p>
+          <span class="tool-link">GitHub 下载 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg></span>
+        </a>
       </div>
-      <p class="section-count"><b>2</b> 项</p>
-    </header>
-
-    <ul class="site-list">
-      <li><a data-search-item data-search-text="Honven 机场 推荐 网站 网络 服务" href="https://honven.netlify.app/" target="_blank" rel="noopener noreferrer">
-        <i>01</i><strong>Honven</strong><small>服务主页</small><b aria-hidden="true">↗</b>
-      </a></li>
-      <li><a data-search-item data-search-text="Taffy Cloud 塔菲 按量计费 机场 推荐 服务" href="https://hasucn.me/" target="_blank" rel="noopener noreferrer">
-        <i>02</i><strong>Taffy Cloud</strong><small>服务主页</small><b aria-hidden="true">↗</b>
-      </a></li>
-    </ul>
-  </section>
-
-  <p class="empty" id="empty-state" hidden>没有匹配的内容，试试换个关键词。</p>
-</main>
-
-<footer class="footer">
-  <div class="footer-brand">
-    <img src="./img/title.png" alt="" width="28" height="28">
-    <span>一许轻唱的<b>一隅</b></span>
+    </section>
+    <section class="section" id="downloads" data-section>
+      <div class="section-head">
+        <h2><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-down"/></svg>资源下载<span class="slashes" aria-hidden="true"></span></h2>
+        <div class="platform" role="group" aria-label="按平台筛选">
+          <button type="button" aria-pressed="true">全部</button>
+          <button type="button" aria-pressed="false">Windows</button>
+          <button type="button" aria-pressed="false">Android</button>
+        </div>
+      </div>
+      <div class="dl-groups">
+        <div class="dl-group">
+          <h3>网络工具</h3>
+          <ul>
+          <li><a data-search-item data-search-text="网络工具 代理 EXE" href="https://itlanyan.com/download.php?filename=/v2/windows/Clash-Verge-Rev-v2.5.1.exe" target="_blank" rel="noopener noreferrer">
+            <strong>Clash Verge Rev</strong><small>Windows · 直链下载</small><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg>
+          </a></li>
+          <li><a data-search-item data-search-text="网络工具 代理 APK" href="https://itlanyan.com/download.php?filename=/v2/android/FlClash-0.8.92.apk" target="_blank" rel="noopener noreferrer">
+            <strong>FlClash</strong><small>Android · 直链下载</small><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg>
+          </a></li>
+          </ul>
+        </div>
+        <div class="dl-group">
+          <h3>常用工具</h3>
+          <ul>
+          <li><a data-search-item data-search-text="常用工具 Picacomic" href="https://www.picacomic.com/apps/picacomic-v2.2.1.3.3.4.apk" target="_blank" rel="noopener noreferrer">
+            <strong>哔咔漫画</strong><small>Android · 官方 APK</small><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg>
+          </a></li>
+          <li><a data-search-item data-search-text="常用工具 电报 APK" href="https://telegram.org/android" target="_blank" rel="noopener noreferrer">
+            <strong>Telegram</strong><small>Android · 官网</small><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg>
+          </a></li>
+          <li><a data-search-item data-search-text="常用工具 录屏" href="https://www.bandicam.com/" target="_blank" rel="noopener noreferrer">
+            <strong>Bandicam</strong><small>Windows · 录屏软件官网</small><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg>
+          </a></li>
+          <li><a data-search-item data-search-text="常用工具 EXE" href="./apps/ContextMenuManager.NET.4.0.exe" download>
+            <strong>ContextMenuManager</strong><small>Windows · 右键菜单管理</small><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-down"/></svg>
+          </a></li>
+          <li><a data-search-item data-search-text="常用工具 谷歌" href="./apps/谷歌框架安装器.apk" download>
+            <strong>Google 框架安装器</strong><small>Android · APK</small><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-down"/></svg>
+          </a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="sites" data-section>
+      <div class="section-head"><h2><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-plane"/></svg>机场推荐<span class="slashes" aria-hidden="true"></span></h2></div>
+      <div class="site-list">
+        <a data-search-item data-search-text="Honven 机场 推荐 网站 网络 服务" href="https://honven.netlify.app/" target="_blank" rel="noopener noreferrer"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-plane"/></svg></span><strong>Honven</strong><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg></a>
+        <a data-search-item data-search-text="Taffy Cloud 塔菲 按量计费 机场 推荐 服务" href="https://hasucn.me/" target="_blank" rel="noopener noreferrer"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-plane"/></svg></span><strong>Taffy Cloud</strong><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-jump"/></svg></a>
+      </div>
+    </section>
+    <section class="section" id="games" data-section>
+      <details id="recommendations">
+        <summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-game"/></svg><span>游戏推荐</span><small>4 款</small><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-chevron"/></svg></summary>
+        <div class="game-grid">
+          <button type="button" class="game-card" data-game="defense" data-search-item data-search-text="游戏厅 小游戏 防守 策略 塔防 炮台 波次 首领">
+            <span class="game-mark"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-shield"/></svg></span>
+            <span class="game-detail">
+              <strong>防线计划</strong><span class="category">策略塔防</span>
+              <small>搭配炮塔、分配预算，在 12 波进攻中守住核心。</small>
+              <span class="record" hidden><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-trophy"/></svg> 最高分 <span></span></span>
+            </span>
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-play"/></svg>
+          </button>
+          <button type="button" class="game-card" data-game="flight" data-search-item data-search-text="游戏厅 小游戏 躲避 小猫 飞机 星星">
+            <span class="game-mark"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-plane"/></svg></span>
+            <span class="game-detail">
+              <strong>云端飞喵</strong><span class="category">飞行</span>
+              <small>穿越雷云，连续摘星，蓄满能量再冲刺。</small>
+              <span class="record" hidden><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-trophy"/></svg> 最高分 <span></span></span>
+            </span>
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-play"/></svg>
+          </button>
+          <button type="button" class="game-card" data-game="moon" data-search-item data-search-text="游戏厅 小游戏 兔子 平台 跳跃">
+            <span class="game-mark"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-moon"/></svg></span>
+            <span class="game-detail">
+              <strong>月兔跳跳</strong><span class="category">跳跃</span>
+              <small>抓准二段跳的时机，踩着浮岛向上攀登。</small>
+              <span class="record" hidden><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-trophy"/></svg> 最高分 <span></span></span>
+            </span>
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-play"/></svg>
+          </button>
+          <button type="button" class="game-card" data-game="jelly" data-search-item data-search-text="游戏厅 小游戏 消除 糖果 连消 益智">
+            <span class="game-mark"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-keys"/></svg></span>
+            <span class="game-detail">
+              <strong>果冻消消乐</strong><span class="category">益智</span>
+              <small>凑齐同色果冻，用连锁爆炸完成三轮目标。</small>
+              <span class="record" hidden><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-trophy"/></svg> 最高分 <span></span></span>
+            </span>
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-play"/></svg>
+          </button>
+        </div>
+      </details>
+    </section>
   </div>
-  <p class="footer-motto">只闻花香不谈悲喜</p>
-  <a class="btn-text" href="#top">回到顶部 ↑</a>
+</main>
+<footer class="wrap footer">
+  <p>一许轻唱的一隅 <span>·</span> 只闻花香，不谈悲喜</p>
+  <a href="#top">回到顶部 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-up"/></svg></a>
 </footer>
 
-<script src="./js/site.js"></script>
+<dialog id="arcade" aria-labelledby="game-title">
+  <div class="game-top">
+    <h2 id="game-title"></h2>
+    <button type="button" id="sound" class="icon-button" aria-label="关闭音效"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-music"/></svg></button>
+    <button type="button" id="pause" class="icon-button" aria-label="暂停游戏"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-pause"/></svg></button>
+    <button type="button" id="exit" class="icon-button" aria-label="关闭游戏"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="hud">
+    <span>得分 <b id="score">0</b></span>
+    <span id="extra"></span>
+    <span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-trophy"/></svg> 最高 <b id="best">0</b></span>
+  </div>
+  <div class="stage">
+    <canvas width="960" height="960" tabindex="0" aria-describedby="game-help"></canvas>
+    <div class="game-overlay">
+      <div class="game-message">
+        <h3 id="message"></h3>
+        <p id="rules"></p>
+        <button type="button" class="btn primary" id="start"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-play"/></svg><span></span></button>
+        <button type="button" id="retry"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-retry"/></svg>重新开始</button>
+      </div>
+    </div>
+  </div>
+  <div id="tactics" hidden></div>
+  <div id="ability" hidden><strong id="objective"></strong><button type="button" id="skill"></button></div>
+  <p id="game-help"></p>
+</dialog>
 </body>
 </html>
